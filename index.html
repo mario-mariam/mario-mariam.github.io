@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mario &amp; Mariam wedding</title>
+<meta name="claude:search" content="An animated wedding invitation website. It opens on a full-screen short film of a beige linen pocketfold with a brown wax seal whose top and bottom flaps open onto the card, then reveals an ivory and gold invitation with falling petals, a watercolour couple before a church, the date, a live countdown, a Psalm verse. Switches between English and Arabic. A save-the-date or wedding countdown site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allison&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+<style>
+/* ألوان الدعوة — غيّرها من هنا */
+:root{color-scheme:light;--bg:#f7f2ec;--paper:#fffaf3;--ink:#3a2c23;--soft:#6e5847;--gold:#9a7748;--line:#cbb08a;--band:#3a2c23;--bandink:#f6ecdc}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font-variant-numeric:lining-nums;background:var(--bg);color:var(--ink);font:18px/1.55 'Cormorant Garamond',Georgia,serif;overflow-x:clip}
+html[lang=ar] body{font-family:'Amiri','Times New Roman',serif;font-size:19px}
+html[lang=en] .ar,html[lang=ar] .en{display:none}
+button,a.btn{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+html.sealed body{overflow:hidden}
+section{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+header{position:fixed;top:0;left:0;right:0;z-index:12;display:flex;justify-content:flex-end;align-items:center;padding:12px max(4vw,16px);background:linear-gradient(var(--bg) 45%,#f7f2ec00)}
+.mono{font-family:'Allison',cursive;font-size:38px;line-height:1;color:var(--gold)}
+html[lang=ar] .mono{font-family:'Aref Ruqaa',serif;font-size:26px}
+#lang{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-size:17px}
+</style>
+<canvas id="petals" aria-hidden="true"></canvas>
+<header>
+<button id="lang" type="button"><span class="en">عربي</span><span class="ar">English</span></button>
+</header>
+
+<style>
+/* افتتاحية الفيديو */
+#env{position:fixed;inset:0;z-index:10;background:#ead9c1;display:grid;place-items:center;transition:opacity 1.2s,visibility 0s 1.2s}
+#env.gone{opacity:0;visibility:hidden}
+#env video{width:100%;height:100%;object-fit:cover}
+html.sealed header{background:none}
+#seal{position:absolute;inset:0;border:0;background:none;padding:0;cursor:pointer}
+.tap{position:absolute;left:0;right:0;bottom:max(7svh,32px);display:flex;justify-content:center;align-items:center;gap:14px;margin:0;font-size:21px;font-style:italic;color:#4e3b2e;text-shadow:0 1px 8px #fff9;pointer-events:none;transition:opacity .4s}
+.tap::before,.tap::after{content:"";width:40px;height:1px;background:linear-gradient(90deg,#0000,var(--line))}.tap::after{transform:scaleX(-1)}
+html[lang=ar] .tap{font-style:normal}
+.tap span{animation:breathe 2.6s ease-in-out infinite}
+#env.playing .tap,#env.playing #seal{opacity:0;pointer-events:none}
+@keyframes breathe{50%{opacity:.45}}
+</style>
+<div id="env">
+<video id="envVid" src="envelope.mp4" poster="envelope.jpg" playsinline muted preload="auto"></video>
+<button id="seal" type="button" aria-label="Open the invitation"></button>
+<p class="tap"><span class="en">Tap to open your invitation</span><span class="ar">اضغط لفتح الدعوة</span></p>
+</div>
+
+<style>
+/* الصفحة الأولى */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:84px 16px 48px}
+html.sealed .hero *{animation-play-state:paused!important}
+.guest{margin:0 0 6px;font-size:20px;font-style:italic;color:var(--soft)}
+html[lang=ar] .guest{font-style:normal}
+.eyebrow{margin:0;font-size:clamp(19px,2.6vw,23px);font-weight:600;color:var(--gold);opacity:0;animation:up 1.2s .2s ease-out forwards}
+html[lang=ar] .eyebrow{letter-spacing:0;font-size:20px}
+.stage{position:relative;width:min(260px,58vw,30svh);aspect-ratio:4/5;margin-top:14px}
+.stage svg{position:absolute;inset:-7% -16% -3%;width:132%;height:110%;overflow:visible}
+.stage svg{-webkit-mask-image:linear-gradient(#000 55%,#0000 92%);mask-image:linear-gradient(#000 55%,#0000 92%)}
+.arch{fill:none;stroke:var(--line);stroke-width:1.2;stroke-dasharray:1500;stroke-dashoffset:1500;animation:draw 3.2s .3s ease-in-out forwards}
+.arch.two{stroke-width:.6;animation-delay:.7s}
+.stage img{position:relative;width:100%;height:100%;object-fit:contain;opacity:0;transform:translateY(20px);animation:up 1.6s 1s cubic-bezier(.2,.7,.2,1) forwards}
+h1{margin:6px 0 0;font:400 clamp(58px,13vw,112px)/1 'Allison',cursive;color:var(--ink);clip-path:inset(0 100% 0 0);animation:wipe 2.2s 1.6s ease-in-out forwards}
+h1 i{font-style:normal;color:#c2a06a;font-size:.6em;vertical-align:.35em;padding:0 .12em}
+html[lang=ar] h1{font:700 clamp(44px,10vw,78px)/1.35 'Aref Ruqaa',serif;clip-path:inset(0 0 0 100%)}
+html[lang=ar] h1 i{font-size:.7em;vertical-align:.1em}
+.invite{text-wrap:balance;max-width:30ch;margin:8px auto 0;font-size:clamp(20px,3vw,26px);font-style:italic;line-height:1.35;color:var(--soft);opacity:0;animation:up 1.2s 2.8s ease-out forwards}
+.clock{display:flex;justify-content:center;gap:clamp(8px,2.4vw,18px);margin-top:26px;opacity:0;animation:up 1.2s 3.1s ease-out forwards}
+.clock div{width:clamp(68px,17vw,104px);padding:16px 0 12px;border:1px solid var(--line);border-radius:999px 999px 4px 4px;background:var(--paper);box-shadow:0 12px 24px -18px #3a2c2680}
+.clock b{display:block;font-size:clamp(32px,6.5vw,50px);font-weight:700;line-height:1.1;font-variant-numeric:lining-nums tabular-nums}
+.clock small{font-size:17px;font-weight:600;color:var(--gold)}
+.done{font-size:24px;font-style:italic;color:var(--gold)}
+html[lang=ar] .invite{font-style:normal}
+.orn{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--gold)}
+.orn::before,.orn::after{content:"";width:min(110px,22vw);height:1px;background:var(--line)}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+</style>
+<section class="hero">
+<p class="guest" id="guest" hidden></p>
+<p class="eyebrow"><span class="en">Together with their families</span><span class="ar">بمشاركة عائلتيهما</span></p>
+<div class="stage">
+<svg viewBox="0 0 340 420" aria-hidden="true" preserveAspectRatio="none"><path class="arch" d="M14 418V170C14 78 86 8 170 8s156 70 156 162v248"/><path class="arch two" d="M28 418V172C28 88 92 22 170 22s142 66 142 150v246"/></svg>
+<img src="couple.png" alt="Watercolour of the bride and groom walking hand in hand towards a church">
+</div>
+<h1><span class="en">Mario<i>&amp;</i>Mariam</span><span class="ar">ماريو <i>و</i> مريم</span></h1>
+<p class="invite"><span class="en">invite you to celebrate the beginning of their forever</span><span class="ar">يتشرفان بدعوتكم لمشاركتهما بداية العمر كله</span></p>
+<div class="clock" id="clock">
+<div><b id="cd">0</b><small><span class="en">days</span><span class="ar">يوم</span></small></div>
+<div><b id="ch">0</b><small><span class="en">hours</span><span class="ar">ساعة</span></small></div>
+<div><b id="cm">0</b><small><span class="en">minutes</span><span class="ar">دقيقة</span></small></div>
+<div><b id="cs">0</b><small><span class="en">seconds</span><span class="ar">ثانية</span></small></div>
+</div>
+<p class="done" id="done" hidden><span class="en">Today is the day!</span><span class="ar">النهارده الفرح!</span></p>
+</section>
+
+<style>
+/* الميعاد والمكان */
+.info{font-variant-numeric:lining-nums;text-align:center;padding:24px 16px 24px}
+.info h2{margin:18px 0 4px;font:400 clamp(54px,10vw,76px)/1 'Allison',cursive;color:var(--gold)}
+html[lang=ar] .info h2{font:700 clamp(32px,6vw,42px)/1.4 'Aref Ruqaa',serif}
+.info .big{margin:0;font-size:clamp(28px,5vw,40px);font-weight:500;line-height:1.2}
+.info .sub{margin:6px 0 0;font-size:clamp(20px,3vw,24px);color:var(--soft)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;margin-top:20px;padding:0 28px;border:1px solid var(--gold);border-radius:999px;background:var(--paper);color:var(--ink);text-decoration:none;font-size:19px;transition:background .2s,color .2s}
+.btn:hover{background:var(--gold);color:#fff}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<section class="info">
+<div class="orn" style="justify-content:center" aria-hidden="true">✦</div>
+<h2><span class="en">Where</span><span class="ar">المكان</span></h2>
+<p class="big"><span class="en">Church of Archangel Michael</span><span class="ar">كنيسة رئيس الملائكة ميخائيل</span></p>
+<p class="sub"><span class="en">Sheraton, Cairo</span><span class="ar">شيراتون، القاهرة</span></p>
+<!-- لينك الخريطة: حط لينك Google Maps الحقيقي مكان اللي تحت -->
+<a class="btn" id="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Church%20of%20Archangel%20Michael%2C%20Sheraton%2C%20Cairo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span class="en">Open in Maps</span><span class="ar">افتح الخريطة</span></a>
+<h2><span class="en">When</span><span class="ar">الميعاد</span></h2>
+<p class="big"><span class="en">Monday 11 January 2027</span><span class="ar">الإثنين ١١ يناير ٢٠٢٧</span></p>
+<p class="big" style="margin-top:4px"><span class="en">6:30 in the evening</span><span class="ar">الساعة ٦:٣٠ مساءً</span></p>
+<a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mario+%26+Mariam+Wedding&amp;dates=20270111T163000Z/20270111T203000Z&amp;location=Church+of+Archangel+Michael,+Sheraton,+Cairo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="en">Add to calendar</span><span class="ar">ضيفه للتقويم</span></a>
+</section>
+
+<style>
+/* الآية */
+.verse{text-align:center;padding:72px 16px;max-width:760px;margin:auto}
+.verse blockquote{margin:0;font-size:clamp(24px,3.6vw,32px);font-style:italic;line-height:1.4}
+html[lang=ar] .verse blockquote{font-style:normal;font-size:clamp(24px,3.6vw,30px);line-height:1.8}
+.verse cite{display:block;margin-top:14px;font-style:normal;font-size:16px;font-weight:600;letter-spacing:.24em;color:var(--gold)}
+html[lang=ar] .verse cite{letter-spacing:0;font-size:18px}
+</style>
+<section class="verse">
+<div class="orn" style="justify-content:center" aria-hidden="true">✦</div>
+<blockquote><span class="en">“This is the day which the Lord hath made;<br>we will rejoice and be glad in it.”</span><span class="ar">«هذَا هُوَ الْيَوْمُ الَّذِي صَنَعَهُ الرَّبُّ،<br>نَبْتَهِجُ وَنَفْرَحُ فِيهِ»</span></blockquote>
+<cite><span class="en">PSALM 118 : 24</span><span class="ar">مزمور ١١٨ : ٢٤</span></cite>
+</section>
+
+
+<style>
+footer{position:relative;z-index:1;text-align:center;padding:40px 16px 90px;border-top:1px solid var(--line);margin:0 max(4vw,16px)}
+footer p{margin:0;font:400 clamp(40px,7vw,58px)/1.1 'Allison',cursive;color:var(--gold)}
+html[lang=ar] footer p{font:400 30px/1.6 'Aref Ruqaa',serif}
+#mute{position:fixed;bottom:18px;inset-inline-end:18px;z-index:9;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--gold);display:grid;place-items:center;box-shadow:0 10px 24px -14px #3a2c2680}
+#mute svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+#mute .off,#mute.muted .on{display:none}#mute.muted .off{display:block}
+</style>
+<footer><p><span class="en">We can't wait to celebrate with you</span><span class="ar">مستنيينكم تفرحوا معانا</span></p></footer>
+
+<button id="mute" type="button" hidden aria-label="Pause music">
+<svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
+<svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path d="M3 3l18 18"/></svg>
+</button>
+<!-- المزيكا: حط ملف اسمه music.mp3 جنب الصفحة -->
+<audio id="au" src="music.mp3" loop preload="auto"></audio>
+
+<!-- عداد الزيارات (GoatCounter): بعد ما تعمل حساب، شيل علامات التعليق وحط اسم حسابك
+<script data-goatcounter="https://YOURNAME.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+-->
+
+<script>
+{
+/* ===== البيانات اللي بتتغير ===== */
+const WEDDING = new Date('2027-01-11T18:30:00+02:00');
+/* ================================ */
+
+const root=document.documentElement;
+root.classList.add('sealed');
+const $=id=>document.getElementById(id);
+
+// اللغة
+let lang='en';
+try{lang=localStorage.getItem('mm-lang')||(navigator.language.startsWith('ar')?'ar':'en')}catch(e){}
+const setLang=l=>{lang=l;root.lang=l;root.dir=l==='ar'?'rtl':'ltr';try{localStorage.setItem('mm-lang',l)}catch(e){};guestLine()};
+$('lang').addEventListener('click',()=>setLang(lang==='en'?'ar':'en'));
+
+// اسم الضيف من اللينك: ?g=Ahmed أو #g-Ahmed
+const params=new URLSearchParams(location.search);
+let guest=params.get('g')||(location.hash.startsWith('#g-')?decodeURIComponent(location.hash.slice(3)).replace(/-/g,' '):'');
+function guestLine(){
+  const el=$('guest');
+  if(!guest){el.hidden=true;return}
+  el.hidden=false;
+  el.textContent=lang==='ar'?`عزيزنا ${guest}`:`Dear ${guest},`;
+}
+setLang(lang);
+
+// فتح الظرف + المزيكا
+const au=$('au'),mute=$('mute');
+au.load();
+function startMusic(){
+  mute.hidden=false;
+  const p=au.play();
+  if(p&&p.then)p.then(()=>mute.classList.remove('muted')).catch(()=>{
+    mute.classList.add('muted');
+    // جرّب تاني مع أول لمسة على الصفحة
+    const retry=()=>{au.play().then(()=>mute.classList.remove('muted')).catch(()=>{});};
+    addEventListener('pointerdown',retry,{once:true,capture:true});
+  });
+}
+let hasMusic=false;
+au.addEventListener('canplay',()=>{hasMusic=true},{once:true});
+const env=$('env'),vid=$('envVid');
+let opened=false;
+function reveal(){if(opened)return;opened=true;env.classList.add('gone');root.classList.remove('sealed')}
+$('seal').addEventListener('click',()=>{
+  env.classList.add('playing');
+  au.volume=.6;
+  startMusic();
+  vid.play().catch(()=>reveal());
+  setTimeout(reveal,9000);
+});
+vid.addEventListener('ended',()=>setTimeout(reveal,700));
+vid.addEventListener('error',()=>{if(env.classList.contains('playing'))reveal()});
+mute.addEventListener('click',()=>{
+  if(au.paused){au.play().catch(()=>{});mute.classList.remove('muted');mute.setAttribute('aria-label','Pause music')}
+  else{au.pause();mute.classList.add('muted');mute.setAttribute('aria-label','Play music')}
+});
+
+// العد التنازلي
+const pad=n=>String(n).padStart(2,'0');
+function tick(){
+  let s=Math.max(0,Math.floor((WEDDING-Date.now())/1000));
+  if(s===0){$('clock').hidden=true;$('done').hidden=false;return}
+  $('cd').textContent=Math.floor(s/86400);s%=86400;
+  $('ch').textContent=pad(Math.floor(s/3600));s%=3600;
+  $('cm').textContent=pad(Math.floor(s/60));
+  $('cs').textContent=pad(s%60);
+}
+tick();setInterval(tick,1000);
+
+
+
+// بتلات الورد
+const cv=$('petals'),cx=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,petals=[];
+const size=()=>{const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)};
+size();addEventListener('resize',size);
+const cols=['#f2d4cf','#ead2b4','#f6e3dc','#e2c08f'];
+for(let i=0;i<26;i++)petals.push({x:Math.random()*W,y:Math.random()*H,r:5+Math.random()*7,v:.4+Math.random()*.8,a:Math.random()*6,s:.01+Math.random()*.02,c:cols[i%4]});
+function frame(){
+  cx.clearRect(0,0,W,H);
+  for(const p of petals){
+    if(!still){p.y+=p.v;p.a+=p.s;p.x+=Math.sin(p.a)*.6;if(p.y>H+20){p.y=-20;p.x=Math.random()*W}}
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.scale(1,.6+.4*Math.cos(p.a*2));
+    cx.fillStyle=p.c;cx.globalAlpha=.8;cx.beginPath();cx.ellipse(0,0,p.r,p.r*.62,0,0,7);cx.fill();cx.restore();
+  }
+  if(!still)requestAnimationFrame(frame);
+}
+frame();
+}
+</script>
+</body>
+</html>
