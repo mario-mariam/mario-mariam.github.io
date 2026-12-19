@@ -42,7 +42,7 @@ html[lang=ar] .mono{font-family:'Aref Ruqaa',serif;font-size:26px}
 /* افتتاحية الفيديو */
 #env{position:fixed;inset:0;z-index:10;background:#ead9c1;display:grid;place-items:center;transition:opacity 1.2s,visibility 0s 1.2s}
 #env.gone{opacity:0;visibility:hidden}
-#env video{width:100%;height:100%;object-fit:cover}
+#env video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media (min-aspect-ratio:4/5){#env video{object-fit:contain}}
 html.sealed header{background:none}
 #seal{position:absolute;inset:0;border:0;background:none;padding:0;cursor:pointer}
